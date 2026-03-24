@@ -15,7 +15,7 @@ My guide on automation.
 
 ## Installation
 ```bash
-git clone <your-repo-url>
+git clone 
 cd atlas-patient-hub-tests
 npm install
 npx playwright install
