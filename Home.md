@@ -4,7 +4,7 @@ Welcome to the my QA documentation for the **Atlas Patient Hub** — a healthcar
 platform that allows patients to manage appointments, billing, payments, and 
 profile information.
 
-## 📚 Wiki Pages
+## Wiki Pages
 
 | Page | Description |
 |---|---|
@@ -14,7 +14,7 @@ profile information.
 | [Automation Setup](./Automation-Setup) | How to run the Playwright framework |
 | [Process and Reflections](./Process-and-Reflections) | Process, struggles, and decisions |
 
-## 🧪 Coverage Summary
+## Coverage Summary
 
 | Module | Total TCs | Automated |
 |---|---|---|
