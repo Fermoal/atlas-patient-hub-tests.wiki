@@ -34,9 +34,20 @@ selector definitions, making the suite easier to maintain as the UI evolves.
 
 - Running tests in parallel triggered **rate limiting** on the staging 
   server, causing intermittent errors on the invalid password test and overall test, this is blocker on automation. 
-  This was resolved by enforcing serial execution with 
+  This was partially resolved by enforcing serial execution with 
   `test.describe.configure({ mode: 'serial' })`.
-this was just a temporary solution because I also got blocked by the server for a period of time initially 15min so that delay my worked on testing and didn't want to continue to dig much more as i could get locked for more and more time
+this was just a temporary solution because I also got blocked by the server for a period of time initially 15min so that delayed my worked on testing.
+- The staging server applies **rate limiting** on repeated 
+  login attempts, causing temporary blocks of 15+ minutes as mentioned when we go multiple time trying an incorrect sign in process.
+- OAuth redirect timing is significantly slower in CI runners
+  than on local machines.
+- These constraints make fully automated CI runs impractical 
+  against this staging environment without a dedicated test 
+  account or API-level authentication bypass
+
+**Decision:** Tests are validated locally and the CI pipeline 
+is configured for manual trigger only, preventing accidental 
+rate limiting during development.
 
 ## Difficulties & How I Solved Them
 
